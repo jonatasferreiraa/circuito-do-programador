@@ -1,0 +1,20 @@
+# Dependências e build
+node_modules/
+.next/
+out/
+build/
+coverage/
+
+# Ambiente: NUNCA envie arquivos .env reais para o Git
+.env
+.env.*
+!.env.example
+
+# Logs e sistema
+*.log
+.DS_Store
+.vercel
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts

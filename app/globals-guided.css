@@ -1,0 +1,279 @@
+/* ---------- Trilhas guiadas: intro, linha do tempo, fase e festa ---------- */
+/* Topo da guiada: título/descrição e card recomendado lado a lado no
+   desktop; empilhado no tablet/mobile. O card sempre existe (recomendada
+   ou "Minha trilha"), então a coluna direita nunca fica vazia. */
+.guided-top {
+  display: grid; gap: 20px; align-items: start; min-width: 0;
+}
+.guided-top .section-header { margin-bottom: 0; min-width: 0; }
+.guided-top .my-track-intro { margin-top: 0; }
+@media (min-width: 1024px) {
+  .guided-top {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(24px, 3vw, 32px);
+    align-items: center;
+  }
+  /* H1 da guiada em 48px, como os demais títulos de trilha; a largura
+     da coluna esquerda é quem manda na quebra das linhas. */
+  .guided-top .section-header-title {
+    max-width: 22ch;
+  }
+  .guided-top .section-lead { max-width: 56ch; }
+}
+.my-track-intro {
+  margin-top: 18px; padding: clamp(16px, 2.2vw, 22px); border-radius: 20px;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 14%, transparent), rgba(255,255,255,.02));
+  border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+  display: grid; gap: 6px; min-width: 0;
+}
+/* Selo só do tamanho do texto, sem esticar na largura do card */
+.my-track-intro .eyebrow-pill {
+  justify-self: start; margin: 0; padding: 5px 11px; font-size: 12px;
+}
+.my-track-intro h2 { margin: 2px 0 0; font-size: clamp(20px, 2.4vw, 24px); line-height: 1.15; letter-spacing: -.02em; }
+.my-track-intro .muted { margin: 0; font-size: 14px; line-height: 1.45; max-width: 760px; }
+.my-track-now {
+  list-style: none; margin: 4px 0 0; padding: 0;
+  display: flex; flex-wrap: wrap; gap: 6px 18px; font-weight: 600; font-size: 14px;
+}
+.my-track-now li { display: inline-flex; align-items: center; gap: 7px; min-width: 0; }
+.my-track-now svg { color: var(--accent); flex: 0 0 auto; }
+/* Chips das tecnologias da guiada: pílula escura, contorno sutil,
+   símbolo colorido à esquerda e nome ao lado, com quebra de linha. */
+.guided-path-chips {
+  list-style: none; margin: 14px 0 0; padding: 0;
+  display: flex; flex-wrap: wrap; gap: 8px; min-width: 0;
+}
+.my-track-intro .guided-path-chips { margin-top: 10px; }
+.guided-path-chip {
+  display: inline-flex; align-items: center; gap: 8px;
+  max-width: 100%; min-width: 0;
+  padding: 7px 14px 7px 10px; border-radius: 999px;
+  background: rgba(13, 9, 24, 0.72);
+  border: 1px solid rgba(196, 181, 253, 0.28);
+  color: var(--text); font-size: 14px; font-weight: 600; line-height: 1.25;
+}
+.guided-path-chip > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+.guided-path-chip-generic { display: grid; place-items: center; color: #c4b5fd; flex: 0 0 auto; }
+.guided-pending, .guided-blocked-notice { margin-top: 20px; }
+.guided-blocked-notice { display: flex; gap: 9px; align-items: flex-start; }
+
+.guided-timeline-wrap { margin-top: 34px; min-width: 0; }
+.guided-timeline-head { display: grid; gap: 4px; margin-bottom: 18px; }
+.guided-timeline-head h2 { margin: 0; font-size: clamp(20px, 3vw, 24px); letter-spacing: -.02em; }
+.guided-timeline-head p { margin: 0; }
+.guided-timeline {
+  --timeline-fill: 0%;
+  position: relative; list-style: none; margin: 0 auto; padding: 6px 0;
+  max-width: 880px; display: grid; gap: 18px;
+}
+.guided-timeline::before, .guided-timeline::after {
+  content: ""; position: absolute; top: 12px; bottom: 12px; left: 27px;
+  width: 4px; border-radius: 999px; background: rgba(255,255,255,.12);
+}
+.guided-timeline::after {
+  bottom: auto; height: calc(var(--timeline-fill) * .96);
+  background: linear-gradient(180deg, #22d3ee, #a78bfa, #f472b6);
+  box-shadow: 0 0 18px rgba(167,139,250,.55);
+  transition: height 700ms var(--ease-out, ease);
+}
+.guided-timeline-item { position: relative; z-index: 1; min-width: 0; }
+.guided-timeline-card {
+  width: 100%; display: flex; align-items: center; gap: 16px; text-align: left;
+  padding: 16px 18px 16px 12px; border-radius: 20px; font: inherit; color: inherit;
+  background: linear-gradient(160deg, rgba(255,255,255,.05), rgba(255,255,255,.015));
+  border: 1px solid rgba(255,255,255,.1); cursor: pointer; text-decoration: none;
+  transition: transform var(--t-fast), border-color var(--t-fast), box-shadow var(--t-fast);
+}
+a.guided-timeline-card:hover, a.guided-timeline-card:focus-visible {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--accent) 65%, transparent);
+  box-shadow: 0 16px 38px rgba(0,0,0,.4), 0 0 24px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.guided-timeline-item.locked .guided-timeline-card { opacity: .58; cursor: not-allowed; filter: saturate(.55); }
+.guided-timeline-item.current .guided-timeline-card {
+  border-color: color-mix(in srgb, var(--accent) 70%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent), 0 18px 42px rgba(0,0,0,.42);
+}
+.guided-timeline-node {
+  flex: 0 0 auto; width: 46px; height: 46px; display: grid; place-items: center;
+  border-radius: 50%; font-weight: 700; font-size: 16px; color: #fff;
+  background: color-mix(in srgb, var(--accent) 72%, #0e0c19);
+  border: 2px solid color-mix(in srgb, var(--accent) 80%, #fff);
+  box-shadow: 0 0 0 5px #0e0c19;
+}
+.guided-timeline-item.complete .guided-timeline-node { background: #0f766e; border-color: #2dd4bf; }
+.guided-timeline-item.locked .guided-timeline-node { background: #241b3d; border-color: rgba(255,255,255,.25); color: var(--muted); }
+.guided-timeline-item.current .guided-timeline-node { animation: timeline-pulse 1.8s ease-in-out infinite; }
+@keyframes timeline-pulse {
+  0%, 100% { box-shadow: 0 0 0 5px #0e0c19, 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); }
+  50% { box-shadow: 0 0 0 5px #0e0c19, 0 0 0 12px transparent; }
+}
+.guided-timeline-body { flex: 1 1 auto; min-width: 0; display: grid; gap: 3px; }
+.guided-timeline-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.guided-timeline-body strong { font-size: clamp(18px, 2.4vw, 20px); letter-spacing: -.01em; overflow-wrap: anywhere; }
+.guided-timeline-meta { color: var(--muted); font-size: 14px; }
+.guided-timeline-body .progress-track { margin-top: 7px; }
+
+@media (min-width: 900px) {
+  .guided-timeline::before, .guided-timeline::after { left: 50%; transform: translateX(-50%); }
+  .guided-timeline-item { width: calc(50% - 34px); }
+  .guided-timeline-item:nth-child(odd) { justify-self: start; }
+  .guided-timeline-item:nth-child(even) { justify-self: end; }
+  .guided-timeline-item:nth-child(odd) .guided-timeline-card { flex-direction: row-reverse; text-align: right; padding: 16px 12px 16px 18px; }
+  .guided-timeline-item:nth-child(odd) .guided-timeline-node { transform: translateX(57px); }
+  .guided-timeline-item:nth-child(even) .guided-timeline-node { transform: translateX(-57px); }
+}
+
+/* Página da fase */
+.guided-phase-page { display: grid; gap: 22px; min-width: 0; }
+.guided-phase-head { display: grid; gap: 9px; }
+/* Selo da fase só do tamanho do texto, com respiro lateral */
+.guided-phase-head .eyebrow-pill {
+  justify-self: start; width: fit-content; max-width: 100%;
+  padding: 7px 16px; margin: 0;
+}
+.guided-phase-head h1 { margin: 0; font-size: clamp(36px, 11.2vw, 48px); letter-spacing: -.03em; line-height: 1.05; }
+/* Subtítulos da fase no tamanho visual de h3 da escala do shadcn. */
+.guided-phase-subtitle {
+  font-size: var(--h3); font-weight: 600; line-height: 1.33;
+  letter-spacing: -0.025em; margin: 0.2em 0 0.35em;
+}
+.guided-phase-head .muted { margin: 0; max-width: 720px; line-height: 1.6; }
+.guided-phase-progress {
+  padding: clamp(20px, 3vw, 30px); border-radius: 24px; display: grid; gap: 16px;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 13%, transparent), rgba(255,255,255,.02));
+  border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+}
+.guided-phase-progress-main { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.guided-phase-percent { font-size: clamp(36px, 6vw, 48px); line-height: 1; letter-spacing: -.04em; }
+.guided-phase-progress-main p { margin: 0 0 4px; line-height: 1.55; }
+.guided-phase-nav { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.guided-phase-locked-next {
+  display: inline-flex; align-items: center; gap: 7px; color: var(--muted);
+  font-weight: 600; font-size: 14px; padding: 10px 14px; border-radius: 999px;
+  border: 1px dashed rgba(255,255,255,.22);
+}
+.guided-phase-courses { display: grid; gap: 16px; }
+.guided-phase-courses h3, .guided-phase-page > section > h3 {
+  margin: 0; display: flex; align-items: center; gap: 9px;
+  font-size: clamp(20px, 3vw, 24px); letter-spacing: -.02em;
+}
+.guided-phase-courses header p { margin: 5px 0 0; }
+.guided-course-grid {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr)); gap: 18px;
+}
+.guided-course-card {
+  position: relative; display: grid; gap: 12px; align-content: start; min-width: 0;
+  padding: 22px; border-radius: 22px;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 16%, transparent), rgba(255,255,255,.02));
+  border: 1px solid color-mix(in srgb, var(--accent) 48%, transparent);
+  box-shadow: 0 20px 46px rgba(0,0,0,.38);
+}
+.guided-course-number {
+  width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%;
+  font-weight: 700; color: #fff;
+  background: color-mix(in srgb, var(--accent) 72%, #0e0c19);
+  border: 2px solid color-mix(in srgb, var(--accent) 80%, #fff);
+}
+.guided-course-start {
+  position: absolute; top: 18px; right: 18px; padding: 5px 11px; border-radius: 999px;
+  font-size: 12px; font-weight: 700; color: #052e22; background: #34d399;
+}
+.guided-course-card strong { font-size: 16px; line-height: 1.4; overflow-wrap: anywhere; }
+.guided-course-card .badge { justify-self: start; }
+.guided-course-open { width: 100%; min-height: var(--btn-height); justify-content: center; margin-top: auto; }
+.task-actions { display: grid; gap: 8px; justify-items: end; flex: 0 0 auto; }
+.task-course-button { min-height: 44px; padding: 10px 18px; font-size: 14px; white-space: nowrap; }
+.catalog-open-locked { opacity: .65; cursor: not-allowed; }
+.catalog-card.locked { opacity: .72; }
+a.catalog-open { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+
+/* Festa de fase concluída */
+.phase-party {
+  position: fixed; inset: 0; z-index: 1200; display: grid; place-items: center;
+  padding: 20px; background: rgba(5, 3, 14, .62); backdrop-filter: blur(3px);
+  overflow: hidden;
+}
+.phase-party-confetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.phase-party-confetti span {
+  position: absolute; top: -4vh; width: 10px; height: 16px; opacity: 0;
+  animation-name: confetti-fall; animation-timing-function: ease-in; animation-fill-mode: forwards;
+}
+.phase-party-confetti span.round { border-radius: 50%; width: 11px; height: 11px; }
+@keyframes confetti-fall {
+  0% { opacity: 0; transform: translate3d(0, -4vh, 0) rotate(0deg); }
+  8% { opacity: 1; }
+  100% { opacity: .9; transform: translate3d(var(--confetti-drift, 0px), 108vh, 0) rotate(var(--confetti-spin, 540deg)); }
+}
+.phase-party-card {
+  position: relative; width: min(520px, 100%); text-align: center;
+  padding: clamp(26px, 5vw, 42px); border-radius: 28px;
+  background: linear-gradient(165deg, #24104e, #110b24);
+  border: 1px solid rgba(167,139,250,.55);
+  box-shadow: 0 34px 90px rgba(0,0,0,.6), 0 0 60px rgba(106,29,255,.35);
+  animation: party-pop 520ms cubic-bezier(.22,1.4,.36,1) both;
+  display: grid; gap: 12px; justify-items: center;
+}
+@keyframes party-pop {
+  from { opacity: 0; transform: translateY(26px) scale(.92); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.phase-party-badge {
+  width: 76px; height: 76px; display: grid; place-items: center; border-radius: 50%;
+  color: #fbbf24; background: rgba(251,191,36,.14);
+  border: 2px solid rgba(251,191,36,.65);
+  animation: party-badge 900ms ease-in-out infinite alternate;
+}
+@keyframes party-badge {
+  from { transform: scale(1) rotate(-3deg); }
+  to { transform: scale(1.08) rotate(3deg); }
+}
+.phase-party-card h3 { margin: 0; font-size: clamp(30px, 5vw, 36px); letter-spacing: -.02em; }
+.phase-party-card p { margin: 0; line-height: 1.6; color: var(--muted); }
+.phase-party-card p strong { color: var(--text); }
+.phase-party-level { color: #fbbf24 !important; font-weight: 700; }
+.phase-party-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 8px; }
+.phase-party-actions :is(.btn, [data-slot="button"]) { min-height: var(--btn-height); }
+
+@media (max-width: 640px) {
+  .guided-phase-head .eyebrow-pill { padding: 6px 14px; font-size: 12px; }
+  .guided-timeline-card { gap: 12px; padding: 14px; }
+  .guided-timeline-node { width: 40px; height: 40px; font-size: 14px; }
+  .guided-timeline::before, .guided-timeline::after { left: 24px; }
+  .guided-timeline-card .dashboard-status-chip { display: none; }
+  .task-actions { justify-items: stretch; width: 100%; }
+  .task-course-button { width: 100%; justify-content: center; }
+  .phase-party-actions :is(.btn, [data-slot="button"]) { width: 100%; justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guided-timeline-item.current .guided-timeline-node,
+  .phase-party-badge { animation: none; }
+  .phase-party-confetti { display: none; }
+  .phase-party-card { animation: none; }
+  .guided-timeline::after { transition: none; }
+  a.guided-timeline-card:hover { transform: none; }
+}
+
+/* Card de missão clicável: sem checkbox visível, clicar seleciona/ativa
+   a missão (e clicar de novo desativa). Estado ativo bem visível. */
+.task-toggle { cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+.task-toggle:hover { border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+.task-toggle:active { transform: scale(0.995); }
+.task-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.task-toggle.done {
+  border-color: color-mix(in srgb, var(--accent) 75%, transparent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--panel-soft));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.task-toggle.task-locked { cursor: not-allowed; }
+.task-toggle.task-locked:hover { border-color: rgba(255, 255, 255, 0.07); }
+.task-toggle.task-locked:active { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .task-toggle:active { transform: none; }
+}

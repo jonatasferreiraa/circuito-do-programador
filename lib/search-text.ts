@@ -1,0 +1,8 @@
+/** Remove acentos e normaliza para busca tolerante ("api" acha "API REST"). */
+export function normalizeSearchText(value: string): string {
+  return value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
+}
